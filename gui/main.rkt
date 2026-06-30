@@ -96,6 +96,12 @@
           (send feedback reset)
           (send feedback set-status 'unknown)
           (send this clear-err)
+          ;; Clear stale visualization overlays from the previous successful check
+          ;; before rebuilding type metadata for the current contents.
+          (send this unhighlight-ranges/key 'type-info)
+          (send this unhighlight-ranges/key 'TODO)
+          (set-box! type-info-input (list))
+          (set! type-info (make-interval-map))
           (define res (box (go (void))))
           (set-box! res
                     (let loop ([Γ pie-context]
